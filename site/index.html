@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru" data-slide="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Проектирование экологически чистых производств</title>
+<meta name="description" content="Проект биогазового комплекса для Астаны: чертёж, который оживает. География, 10 класс, § 15–16">
+<meta name="author" content="Алимов Эмиль, ПО2601">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3efe6'/%3E%3Cpath d='M5 24V13l7 4v-4l7 4v-4l8 4v7z' fill='none' stroke='%231c2229' stroke-width='2'/%3E%3Cpath d='M23 4L15 28' stroke='%231fbf74' stroke-width='2.5'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="c" aria-label="Чертёж биогазового комплекса, который превращается в настоящий"></canvas>
+<svg id="draw" aria-hidden="true"></svg>
+
+<section class="cover">
+  <p class="kicker">§ 15–16 · География · 10 класс</p>
+  <h1><span>Проектирование</span> <span>экологически</span> <span>чистых</span> <span>производств</span></h1>
+  <p class="sub">Наш проект: <b>биогазовый комплекс</b><br>из пищевых отходов Астаны</p>
+</section>
+
+<section class="panel" id="panel" aria-live="polite"></section>
+
+<aside class="stamp" id="stamp" aria-label="Основная надпись чертежа">
+  <div class="st-head"><b>Биогазовый комплекс</b><span>г. Астана · учебный проект</span></div>
+  <div class="st-seal"><i>Эко-<br>экспертиза</i><em>ждёт</em><strong>Эко-экспертиза<br><u>пройдена</u></strong></div>
+  <div class="st-role">Разработали</div>
+  <ol class="st-names" id="names"></ol>
+  <div class="st-who"><span>Говорит</span><b id="who"></b></div>
+  <dl class="st-sheet"><div><dt>Лист</dt><dd id="sheetNo">1</dd></div><div><dt>Листов</dt><dd>9</dd></div></dl>
+</aside>
+
+<nav class="pager" id="pager" aria-label="Слайды"><div class="ticks"></div><span id="hint"></span></nav>
+
+<div class="tools">
+  <button id="bSpec" title="Все детали (S)">Спецификация</button>
+  <button id="bNotes" title="Текст выступления (T)">Текст</button>
+  <button id="bFull" title="На весь экран (F)" aria-label="На весь экран">⛶</button>
+</div>
+<aside class="spec" id="spec" hidden></aside>
+<aside class="card" id="card" hidden></aside>
+<div class="notes" id="notes" hidden></div>
+<div class="tip" id="tip" hidden></div>
+
+<div class="sheet" aria-hidden="true">
+  <div class="zones zx"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+  <div class="zones zy"><i>А</i><i>Б</i><i>В</i><i>Г</i><i>Д</i></div>
+</div>
+
+<div class="loader"><span>Чертим лист…</span></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
