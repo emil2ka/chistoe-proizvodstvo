@@ -181,10 +181,8 @@ html.inspect .stamp { opacity: 0; visibility: hidden; }
 .stamp.passed .st-seal strong { opacity: 0.96; scale: 1; transition: opacity 0.18s ease-in 1.35s, scale 0.32s cubic-bezier(0.5, 0, 0.8, 0.4) 1.35s; }
 .st-role { grid-area: role; padding: 0.75em 1em; border-right-width: 1px; color: var(--ink-soft); }
 .st-names { grid-area: names; list-style: none; border-right-width: 1px; }
-.st-names li { padding: 0.52em 0.9em; border-bottom: 1px solid var(--hair); cursor: text; user-select: text; -webkit-user-select: text; white-space: nowrap; overflow: hidden; }
+.st-names li { padding: 0.52em 0.9em; border-bottom: 1px solid var(--hair); white-space: nowrap; overflow: hidden; }
 .st-names li:last-child { border-bottom: 0; }
-.st-names li[data-blank='true'] { color: #9aa0a4; }
-.st-names li:hover { background: rgba(47, 210, 122, 0.16); }
 .st-who { grid-area: who; display: none; padding: 0.6em 1em; border-right-width: 1px; align-content: center; }
 .st-who span { display: block; color: var(--ink-soft); font-size: 0.86em; }
 .st-who b { display: block; font-family: var(--serif); font-size: calc(var(--u) * 1.4); line-height: 1.1; margin-top: 0.15em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

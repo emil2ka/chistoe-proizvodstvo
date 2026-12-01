@@ -20,7 +20,7 @@ const SLIDES = [
   ['Вывод', 2, '→ чертёж становится настоящим, → вопрос классу.'],
 ]
 
-const who = (i) => (SPEAKERS[i] === 'Имя Фамилия' ? `${i + 1}-й выступающий` : SPEAKERS[i])
+const who = (i) => SPEAKERS[i]
 const html = `<!doctype html><html lang="ru"><meta charset="utf-8"><style>
   @page { size: A4; margin: 15mm 16mm; }
   body { font: 12.4pt/1.5 'PT Serif', Georgia, serif; color: #14181d; margin: 0; }

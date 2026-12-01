@@ -3,46 +3,24 @@ import { SPEAKERS, SPEC, NOTES, info } from './content.js'
 import { SLIDES } from './slides.js'
 
 const $ = (id) => document.getElementById(id)
-const store = {
-  get(k) { try { return localStorage.getItem(k) } catch { return null } },
-  set(k, v) { try { localStorage.setItem(k, v) } catch { /* приватное окно */ } },
-}
 
 export function createUI(on) {
   const root = document.documentElement
   const panel = $('panel'), card = $('card'), spec = $('spec'), notes = $('notes'), tip = $('tip')
-  const names = SPEAKERS.map((n, i) => store.get(`eco.name${i}`) || n)
   let slide = 0, panelKey = ''
 
-  // имена в штампе можно вписать прямо на обложке
+  // имена в штампе чертежа
   const list = $('names')
-  names.forEach((name, i) => {
+  for (const name of SPEAKERS) {
     const li = document.createElement('li')
     li.textContent = name
-    li.contentEditable = 'plaintext-only'
-    li.spellcheck = false
-    li.dataset.blank = name === 'Имя Фамилия'
-    li.addEventListener('focus', () => {
-      if (li.dataset.blank === 'true') getSelection().selectAllChildren(li)
-    })
-    li.addEventListener('keydown', (e) => {
-      e.stopPropagation()
-      if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); li.blur() }
-    })
-    li.addEventListener('blur', () => {
-      names[i] = li.textContent.trim() || SPEAKERS[i]
-      li.textContent = names[i]
-      li.dataset.blank = names[i] === 'Имя Фамилия'
-      store.set(`eco.name${i}`, names[i])
-      speaker()
-    })
     list.appendChild(li)
-  })
+  }
 
   function speaker() {
     const who = SLIDES[slide].speaker
     ;[...list.children].forEach((li, i) => li.classList.toggle('now', i === who))
-    $('who').textContent = names[who] === 'Имя Фамилия' ? `${who + 1}-й спикер` : names[who]
+    $('who').textContent = SPEAKERS[who]
   }
 
   const ticks = $('pager').querySelector('.ticks')
@@ -100,7 +78,7 @@ export function createUI(on) {
 
   function fillNotes() {
     const who = SLIDES[slide].speaker
-    notes.innerHTML = `<header><b>Лист ${slide + 1} · говорит ${names[who] === 'Имя Фамилия' ? `${who + 1}-й` : names[who]}</b><span>клавиша T — скрыть</span></header><p>${NOTES[slide]}</p>`
+    notes.innerHTML = `<header><b>Лист ${slide + 1} · говорит ${SPEAKERS[who]}</b><span>клавиша T — скрыть</span></header><p>${NOTES[slide]}</p>`
   }
   function toggleNotes(force) {
     notes.hidden = force ?? !notes.hidden
@@ -109,7 +87,7 @@ export function createUI(on) {
   function toggleSpec(force) { spec.hidden = force ?? !spec.hidden }
 
   return {
-    names: () => names.map((n, i) => (n === 'Имя Фамилия' ? `${i + 1}-й спикер` : n)),
+    names: () => [...SPEAKERS],
     slide(i, seal) {
       slide = i
       root.dataset.slide = i + 1
