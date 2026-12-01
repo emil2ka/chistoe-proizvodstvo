@@ -92,6 +92,8 @@ export function createUI(on) {
     b.blur()
   })
 
+  $('bPrev').addEventListener('click', (e) => { e.currentTarget.blur(); on.prev() })
+  $('bNext').addEventListener('click', (e) => { e.currentTarget.blur(); on.next() })
   $('bSpec').addEventListener('click', (e) => { e.currentTarget.blur(); toggleSpec() })
   $('bNotes').addEventListener('click', (e) => { e.currentTarget.blur(); toggleNotes() })
   $('bFull').addEventListener('click', (e) => { e.currentTarget.blur(); on.fullscreen() })
@@ -148,7 +150,7 @@ export function createUI(on) {
         <dl>${(d.facts ?? []).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
         ${d.link ? `<a href="${d.link[1]}" target="_blank" rel="noopener">${d.link[0]} ↗</a>` : ''}
         <nav><button data-card="step:-1" aria-label="Предыдущая деталь">‹</button><button data-card="close" class="back">К листу ${slide + 1}</button><button data-card="step:1" aria-label="Следующая деталь">›</button></nav>
-        <p class="hint">Тяните мышью — повернуть, колесо — приблизить.</p>`
+        <p class="hint">${matchMedia('(pointer: coarse)').matches ? 'Тяните пальцем, чтобы повернуть.' : 'Тяните мышью — повернуть, колесо — приблизить.'}</p>`
       card.hidden = false
     },
     order: specOrder,

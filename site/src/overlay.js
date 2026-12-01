@@ -73,7 +73,7 @@ export function createOverlay(svg, camera) {
   function resize(w, h) {
     W = w
     H = h
-    U = Math.min(w / 100, h / 56.25)
+    U = Math.max(10, Math.min(w / 100, h / 56.25))
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
     for (const node of labels.values()) node.width = 0
   }

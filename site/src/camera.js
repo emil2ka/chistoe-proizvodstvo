@@ -53,7 +53,7 @@ export function createRig(camera, start) {
     },
     autoSpin(speed) { spin = speed },
     reset() { Object.assign(goal, { az: 0, el: 0, zoom: 1 }) },
-    update(dt, width, height) {
+    update(dt, width, height, lift = 0) {
       if (t < 1) {
         t = Math.min(1, t + dt / dur)
         const k = ease(t)
@@ -74,10 +74,12 @@ export function createRig(camera, start) {
       pointer.sx += (pointer.x - pointer.sx) * Math.min(1, dt * 3)
       pointer.sy += (pointer.y - pointer.sy) * Math.min(1, dt * 3)
 
-      // на узких экранах отъезжаем, чтобы всё помещалось
+      // на узких экранах отъезжаем и расширяем угол, чтобы всё помещалось
       const aspect = width / height
       const narrow = Math.max(1, 16 / 9 / aspect)
-      const dist = cur.dist * user.zoom * (1 + (narrow - 1) * 0.85)
+      const far = narrow <= 1.5 ? 1 + (narrow - 1) * 0.85 : 1.425 + (narrow - 1.5) * 0.25
+      const wide = narrow <= 1.5 ? 1 : 1 + (narrow - 1.5) * 0.3
+      const dist = cur.dist * user.zoom * far
       const az = cur.az + user.az + pointer.sx * 0.03
       const el = clamp(cur.el + user.el + pointer.sy * 0.018, 0.06, 1.42)
       camera.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist)
@@ -85,11 +87,13 @@ export function createRig(camera, start) {
       camera.position.y += cur.target[1]
       camera.position.z += cur.target[2]
       camera.lookAt(...cur.target)
-      camera.fov = cur.fov
+      camera.fov = cur.fov * wide
       camera.aspect = aspect
-      const sx = narrow > 1.9 ? 0 : narrow > 1.15 ? cur.sx * 0.9 : cur.sx
-      camera.setViewOffset(width, height, -sx * width, -cur.sy * height, width, height)
-      return { elevation: el }
+      // в вертикальном экране панель снизу, а заголовок сверху: сдвигаем кадр по высоте
+      const portrait = narrow > 1.9
+      const sx = portrait ? 0 : narrow > 1.15 ? cur.sx * 0.9 : cur.sx
+      camera.setViewOffset(width, height, -sx * width, -(portrait ? lift : cur.sy) * height, width, height)
+      return { elevation: el, far }
     },
   }
 }

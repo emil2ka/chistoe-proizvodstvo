@@ -141,7 +141,7 @@ uniform float uLine, uCss;
 uniform mat4 uProjInv, uViewInv;
 uniform vec3 uCam;
 uniform vec4 uScan;
-uniform float uDraw, uTime, uExposure, uBeam, uHaze, uIsolate, uHoverAmt, uAxis;
+uniform float uDraw, uTime, uExposure, uBeam, uHaze, uIsolate, uHoverAmt, uAxis, uZoom;
 uniform vec4 uSel, uHover;
 uniform vec4 uSpot[${SPOTS}];
 uniform int uSpotN;
@@ -244,7 +244,7 @@ void main() {
   float fiber = noise(css * 0.85) * 0.55 + noise(css * 0.21) * 0.45;
   vec3 paper = vec3(0.953, 0.936, 0.898) - (fiber - 0.5) * 0.028;
   vec3 draw = paper;
-  float farFade = 1.0 - 0.6 * smoothstep(135.0, 215.0, z);
+  float farFade = 1.0 - 0.6 * smoothstep(135.0, 215.0, z / uZoom);
   vec3 ink = vec3(0.115, 0.135, 0.165);
 
   if (isGround) {
@@ -411,7 +411,7 @@ export function createPipeline(renderer, scene, camera) {
     uProjInv: { value: new THREE.Matrix4() }, uViewInv: { value: new THREE.Matrix4() },
     uCam: { value: new THREE.Vector3() }, uScan: { value: new THREE.Vector4(1, 0, 0, 0) },
     uDraw: { value: 1 }, uTime: { value: 0 }, uExposure: { value: 0.88 }, uBeam: { value: 1 },
-    uHaze: { value: 1 }, uIsolate: { value: 0 }, uHoverAmt: { value: 0 }, uAxis: { value: 1 },
+    uHaze: { value: 1 }, uIsolate: { value: 0 }, uHoverAmt: { value: 0 }, uAxis: { value: 1 }, uZoom: { value: 1 },
     uSel: { value: new THREE.Vector4(-9, -9, -9, -9) }, uHover: { value: new THREE.Vector4(-9, -9, -9, -9) },
     uSpot: { value: Array.from({ length: SPOTS }, () => new THREE.Vector4()) }, uSpotN: { value: 0 },
     uInk: { value: Array.from({ length: 4 }, () => new THREE.Vector4()) }, uInkTilt: { value: [0, 0, 0, 0] },
@@ -535,6 +535,7 @@ export function createPipeline(renderer, scene, camera) {
     u.uHaze.value = state.haze
     u.uIsolate.value = state.isolate
     u.uAxis.value = state.axis ?? 0
+    u.uZoom.value = state.zoom ?? 1
     draw(composite, null)
   }
 

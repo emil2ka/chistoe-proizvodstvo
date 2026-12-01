@@ -201,6 +201,9 @@ html.inspect .stamp { opacity: 0; visibility: hidden; }
 
 /* ── листание и кнопки ── */
 .pager { position: fixed; left: calc(var(--u) * 2.6); bottom: calc(var(--u) * 2.2); font-family: var(--mono); font-size: calc(var(--u) * 0.74); color: var(--ink-soft); transition: opacity 0.4s, visibility 0.4s; pointer-events: none; }
+.pager .row { display: flex; align-items: center; gap: calc(var(--u) * 0.45); }
+.pager .step { pointer-events: auto; width: calc(var(--u) * 2.4); height: calc(var(--u) * 2); display: grid; place-items: center; background: var(--card); border: 1.4px solid var(--ink); color: var(--ink); font: 600 calc(var(--u) * 1.35) / 1 'Golos Text', sans-serif; }
+.pager .step:hover { background: var(--mint); }
 .ticks { display: flex; gap: calc(var(--u) * 0.25); }
 .ticks button { pointer-events: auto; width: calc(var(--u) * 2.2); height: calc(var(--u) * 1.3); position: relative; }
 .ticks button::after { content: ''; position: absolute; left: 0; right: calc(var(--u) * 0.2); top: 50%; height: 3px; background: rgba(27, 33, 40, 0.24); box-shadow: 0 0 0 1px rgba(243, 239, 230, 0.8); transition: background 0.2s, height 0.2s; }
@@ -273,14 +276,25 @@ html[data-slide='1']:not(.shown) .stamp, html[data-slide='1']:not(.shown) .pager
 /* снимок: без анимаций */
 .still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }
 
-/* телефон в руках */
+/* телефон в руках: заголовок сверху, панель и карточка снизу */
 @media (max-aspect-ratio: 1/1) {
-  :root { --u: 2.5vw; }
-  .panel { top: auto; bottom: calc(var(--u) * 6); max-height: 46vh; width: calc(100vw - var(--u) * 5); }
-  .card { top: auto; bottom: calc(var(--u) * 2); max-height: 48vh; width: calc(100vw - var(--u) * 5); }
+  :root { --u: min(3vw, 14px); }
+  .cover { left: calc(var(--u) * 2.6); top: calc(var(--u) * 7); }
+  h1 { font-size: calc(var(--u) * 3.9); }
+  .sub { font-size: calc(var(--u) * 1.45); }
+  .panel { top: auto; left: calc(var(--u) * 1.7); bottom: calc(var(--u) * 5.6); max-height: 50vh; width: calc(100vw - var(--u) * 3.4); }
+  .card { top: auto; right: calc(var(--u) * 1.7); bottom: calc(var(--u) * 1.7); max-height: 46vh; width: calc(100vw - var(--u) * 3.4); }
   .stamp { display: none; }
-  h1 { font-size: calc(var(--u) * 7); }
-  .sub { font-size: calc(var(--u) * 2); }
+  .tools { right: calc(var(--u) * 1.7); top: calc(var(--u) * 1.9); }
+  .pager { left: calc(var(--u) * 1.7); bottom: calc(var(--u) * 2); }
+  .pager span { display: none; }
+}
+/* телефон лёжа: всё крупнее, иначе не прочитать */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  :root { --u: 8.6px; }
+  .panel { width: calc(var(--u) * 30); max-height: calc(100vh - var(--u) * 8.4); }
+  .stamp:not(.compact) { width: calc(var(--u) * 24); }
+  .pager span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .panel, .card, .cover .kicker, h1 span, .sub { transition-duration: 0.01s !important; animation-duration: 0.01s !important; }

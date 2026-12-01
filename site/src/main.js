@@ -85,6 +85,7 @@ const ctx = {
 const ui = createUI({
   slide(i) { inspector.close(); show(i, 0) },
   next: () => next(),
+  prev: () => prev(),
   open: (key) => inspector.open(key),
   close: () => inspector.close(),
   mode: (m) => inspector.setMode(m),
@@ -275,7 +276,8 @@ function resize() {
 }
 
 const paper = (x, y, z) => clamp01((plane.cur - (x * NORMAL.x + z * NORMAL.z) - 0.4) / 1.4)
-let view = { elevation: 0.5 }
+let view = { elevation: 0.5, far: 1 }
+let lift = 0.17
 
 function simulate(dt) {
   clock += dt
@@ -297,7 +299,11 @@ function simulate(dt) {
   director.update(dt, clock, inspector.isolate)
   inspector.update(dt)
 
-  view = rig.update(dt, width, height)
+  lift += ((inspector.key ? -0.22 : slide === 0 ? 0.17 : -0.2) - lift) * Math.min(1, dt * 3)
+  view = rig.update(dt, width, height, lift)
+  // дымка отодвигается вместе с камерой, иначе на телефоне она съедает всю сцену
+  scene.fog.near = 135 * view.far
+  scene.fog.far = 290 * view.far
   if (shake > 0.002) {
     camera.position.x += (Math.random() - 0.5) * shake
     camera.position.y += (Math.random() - 0.5) * shake
@@ -322,7 +328,7 @@ function simulate(dt) {
 function render(dt) {
   pipeline.render({
     normal: NORMAL, offset: plane.cur, draw, time: clock, beam: 1,
-    haze: haze * clamp01((view.elevation - 0.2) / 0.28), isolate: inspector.isolate, axis: slide === 0 ? 1 : 0, fx: world.fx,
+    haze: haze * clamp01((view.elevation - 0.2) / 0.28), isolate: inspector.isolate, axis: slide === 0 ? 1 : 0, fx: world.fx, zoom: view.far,
   })
   const ready = slide === 0 && intro.on ? seg(intro.t, 6.1, 7.2) : clamp01((labelClock - 0.8) * 1.8)
   overlay.update(dt, ready, paper)
