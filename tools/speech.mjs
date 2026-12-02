@@ -1,5 +1,6 @@
-// Шпаргалка выступающим: слова по листам и что нажимать. Собирает ../Текст выступления.pdf
-// Запуск из папки проекта:  node tools/speech.mjs
+// Шпаргалка выступающим: слова по листам и что нажимать. Собирает ../Текст выступления.md и .pdf
+// Запуск из папки проекта:  node tools/speech.mjs        (оба файла)
+//                            node tools/speech.mjs --md   (только markdown)
 import { spawn } from 'node:child_process'
 import { writeFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -21,6 +22,30 @@ const SLIDES = [
 ]
 
 const who = (i) => SPEAKERS[i]
+const SITE = 'https://emil2ka.github.io/chistoe-proizvodstvo/'
+const md = [
+  '# Проектирование экологически чистых производств',
+  '',
+  '§ 15–16 · география, 10 класс · текст выступления на троих, примерно 6–7 минут.',
+  '',
+  `Презентация: ${SITE} (без интернета — файл «Чистое производство.html»).`,
+  '',
+  '**Управление:** `→` или кликер — следующий шаг, `←` — назад · клик по детали — рассмотреть её, «Разрез» разбирает · `Esc` — назад к листу · `S` — спецификация · `T` — текст на экране · `F` — на весь экран · `1`–`9` — сразу на нужный лист.',
+  '',
+  ...[0, 1, 2].flatMap((sp) => [
+    '---',
+    '',
+    `## ${sp + 1}. ${who(sp)} — листы ${sp * 3 + 1}–${sp * 3 + 3}`,
+    '',
+    `Открыть свою часть сразу: ${SITE}?s=${sp * 3 + 1}`,
+    '',
+    ...SLIDES.flatMap(([name, who_, cue], i) => (who_ === sp ? [`### Лист ${i + 1}. ${name}`, '', `> ${cue}`, '', NOTES[i], ''] : [])),
+  ]),
+].join('\n')
+writeFileSync(join(root, 'Текст выступления.md'), md)
+console.log(`готово: ${join(root, 'Текст выступления.md')}`)
+if (process.argv.includes('--md')) process.exit(0)
+
 const html = `<!doctype html><html lang="ru"><meta charset="utf-8"><style>
   @page { size: A4; margin: 15mm 16mm; }
   body { font: 12.4pt/1.5 'PT Serif', Georgia, serif; color: #14181d; margin: 0; }
